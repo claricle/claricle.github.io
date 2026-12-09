@@ -1,0 +1,5 @@
+id: claricle
+name: Claricle
+base: https://www.claricle.org
+contentDir: src/content/blog
+outDir: dist/news-data
