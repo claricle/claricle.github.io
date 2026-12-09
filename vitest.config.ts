@@ -5,5 +5,6 @@ export default defineConfig({
     environment: 'node',
     include: ['test/**/*.spec.ts'],
     globals: false,
+    fileParallelism: false,
   },
 });

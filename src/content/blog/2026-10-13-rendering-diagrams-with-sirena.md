@@ -20,7 +20,7 @@ or a Java toolchain in Sirena's rendering runtime.
 
 ## Choose the diagram that fits the document
 
-In our [welcome post](/blog/welcome-to-claricle/), we introduced Claricle as
+In our [welcome post](/blog/2026-08-06-welcome-to-claricle/), we introduced Claricle as
 an image suite for publication pipelines. Sirena creates images from diagram
 source, covering several kinds of information an author needs to explain.
 
