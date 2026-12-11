@@ -34,7 +34,7 @@ source, covering several kinds of information an author needs to explain.
 
 These are different diagram languages with their own syntax; they share
 one rendering entry point in Sirena. The
-[diagram reference](https://claricle.github.io/sirena/diagram_types/)
+[diagram reference](https://www.etassia.org/etassia/diagram_types/index/)
 provides syntax and examples for each type. PlantUML support focuses on
 class and sequence diagrams, rather than every PlantUML diagram language.
 
@@ -222,5 +222,5 @@ Sirena is designed for publication workflows, including SVG for embedding in
 Metanorma documents. Start with a representative diagram from your own
 project and check it in the final document. The
 [repository examples](https://github.com/claricle/sirena/tree/main/examples)
-and [documentation](https://claricle.github.io/sirena/)
+and [documentation](https://www.etassia.org/etassia/)
 provide more sources to adapt.
