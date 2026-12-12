@@ -1,7 +1,8 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import type { APIContext } from 'astro';
 
-export async function GET(context) {
+export async function GET(context: APIContext) {
   const posts = (await getCollection('blog')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
@@ -10,7 +11,7 @@ export async function GET(context) {
     title: 'Claricle',
     description:
       'Notes, releases, and deep dives from the Claricle project — an open-source image suite for publication.',
-    site: context.site,
+    site: context.site ?? import.meta.env.SITE,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
