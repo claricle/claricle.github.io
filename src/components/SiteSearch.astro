@@ -30,7 +30,7 @@
   </svg>
 </button>
 
-<dialog class="search-dialog" data-search-dialog aria-label="Search this site">
+<dialog class="search-dialog site-search-dialog" data-search-dialog aria-label="Search this site">
   <div class="search-panel">
     <div class="search-field">
       <svg
@@ -132,6 +132,11 @@
     border: 1px solid var(--color-line);
     border-radius: 999px;
     background: var(--color-canvas-soft);
+    transition: border-color 0.15s ease;
+  }
+  /* Focus lands on the field as a whole, so the ring is not doubled up. */
+  .search-field:focus-within {
+    border-color: var(--color-ink-muted);
   }
   .search-mark {
     flex: none;
@@ -147,8 +152,12 @@
     font: inherit;
     font-size: 1rem;
   }
-  .search-input:focus {
+  .search-input:focus-visible {
     outline: none;
+  }
+  /* The close control is ours; the browser's own cancel button duplicates it. */
+  .search-input::-webkit-search-cancel-button {
+    display: none;
   }
   .search-input::placeholder {
     color: var(--color-ink-muted);
@@ -186,29 +195,37 @@
     display: grid;
     gap: 0.25rem;
   }
-  .search-result a {
+</style>
+
+<style is:global>
+  /*
+    Results are built at runtime by the script below, so Astro cannot scope
+    styles to them; the dialog class is the scope instead. Without this the
+    marks keep the browser's default highlight and the items run together.
+  */
+  .site-search-dialog [data-search-result] a {
     display: block;
     padding: 0.6rem 0.7rem;
     border-radius: 10px;
     transition: background 0.15s ease;
   }
-  .search-result a:hover,
-  .search-result a:focus-visible {
+  .site-search-dialog [data-search-result] a:hover,
+  .site-search-dialog [data-search-result] a:focus-visible {
     background: var(--color-canvas-soft);
   }
-  .search-result-title {
+  .site-search-dialog [data-search-result-title] {
     margin: 0;
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--color-ink);
   }
-  .search-result-excerpt {
+  .site-search-dialog [data-search-result-excerpt] {
     margin: 0.2rem 0 0;
     font-size: 0.85rem;
     line-height: 1.5;
     color: var(--color-ink-muted);
   }
-  .search-result-excerpt :global(mark) {
+  .site-search-dialog mark {
     background: transparent;
     color: var(--color-ink);
     font-weight: 600;
@@ -271,12 +288,12 @@
       results.replaceChildren(
         ...hits.slice(0, 8).map((hit) => {
           const item = document.createElement('li');
-          item.className = 'search-result';
+          item.setAttribute('data-search-result', '');
           const link = document.createElement('a');
           const title = document.createElement('p');
-          title.className = 'search-result-title';
+          title.setAttribute('data-search-result-title', '');
           const excerpt = document.createElement('p');
-          excerpt.className = 'search-result-excerpt';
+          excerpt.setAttribute('data-search-result-excerpt', '');
           item.append(link);
           link.append(title, excerpt);
           void hit.data().then((data) => {
