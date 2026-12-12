@@ -35,6 +35,14 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <link rel="manifest" href="/site.webmanifest?v=20260807" />
     <meta name="theme-color" content="#e56b5b" />
 
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Claricle"
+      href={new URL('rss.xml', Astro.site)}
+    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Claricle" />
     <meta property="og:title" content={title} />
@@ -98,7 +106,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <Nav />
-    <main id="main">
+    <main id="main" data-pagefind-body>
       <slot />
     </main>
     <Footer />

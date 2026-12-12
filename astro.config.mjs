@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -9,7 +10,7 @@ export default defineConfig({
     '/blog/welcome-to-claricle': '/blog/2026-08-06-welcome-to-claricle/',
     '/blog/rendering-diagrams-with-sirena': '/blog/2026-10-13-rendering-diagrams-with-sirena/',
   },
-  integrations: [vue()],
+  integrations: [vue(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
