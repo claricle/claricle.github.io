@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'Claricle — Essential image suite for publication',
   description = 'A family of pure-Ruby libraries for image format validation, conversion, compression, and vector graphics processing. An open source project of Ribose.',
   ogImage = '/logo-claricle_icon-light.png',
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,7 +28,11 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
 
     <link rel="icon" type="image/svg+xml" href="/favicon-light.svg?v=20260807" data-favicon="svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-light-96x96.png?v=20260807" data-favicon="png" />
