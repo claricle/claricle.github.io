@@ -9,6 +9,7 @@
     "build": "astro build && pagefind --site dist && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "check:conformance": "node scripts/site-conformance-check.mjs --ignore-prefix /postscript-guide/",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest"
