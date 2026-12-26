@@ -61,7 +61,7 @@ describe('newsmlg2 spoke feed', () => {
     }
   });
 
-  it('emits canonicals matching https://www.claricle.org/blog/<date>-<slug> and built pages', () => {
+  it('emits canonicals matching https://www.claricle.org/blog/<date>-<slug>/ and built pages', () => {
     const indexXml = readFileSync(join(outDir, 'newsml.xml'), 'utf-8');
     const canonicals = Array.from(
       indexXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/g),
@@ -70,7 +70,7 @@ describe('newsmlg2 spoke feed', () => {
     expect(canonicals).toHaveLength(datedPosts.length);
 
     for (const id of datedPosts) {
-      const expectedCanonical = `${spoke.base}/blog/${id}`;
+      const expectedCanonical = `${spoke.base}/blog/${id}/`;
       expect(canonicals).toContain(expectedCanonical);
       expect(
         existsSync(resolve(root, 'dist', 'blog', id, 'index.html'))
