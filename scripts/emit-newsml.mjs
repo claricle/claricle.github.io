@@ -6,7 +6,10 @@ import { parse } from 'yaml';
 import { emitNewsml, loadMarkdownPosts, validateOutput } from 'newsmlg2';
 
 const spoke = parse(readFileSync('spoke.yaml', 'utf8'));
-const posts = loadMarkdownPosts({ contentDir: spoke.contentDir });
+const posts = loadMarkdownPosts({ contentDir: spoke.contentDir }).map((post) => ({
+  ...post,
+  canonical: `${spoke.base.replace(/\/$/, '')}/${spoke.postsPath ?? 'blog'}/${post.date}-${post.slug}/`,
+}));
 const count = emitNewsml({
   spoke,
   posts,

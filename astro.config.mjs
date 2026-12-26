@@ -7,8 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://www.claricle.org',
   redirects: {
-    '/blog/welcome-to-claricle': '/blog/2026-08-06-welcome-to-claricle/',
+    '/blog/welcome-to-claricle': '/blog/2026-10-13-rendering-diagrams-with-sirena/',
     '/blog/rendering-diagrams-with-sirena': '/blog/2026-10-13-rendering-diagrams-with-sirena/',
+    '/blog/2026-08-06-welcome-to-claricle': '/blog/2026-10-13-rendering-diagrams-with-sirena/',
   },
   integrations: [vue(), sitemap()],
   vite: {
