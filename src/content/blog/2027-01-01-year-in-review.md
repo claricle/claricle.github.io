@@ -35,7 +35,7 @@ The umbrella gem's own last releases carried the same evidence theme. Release 0.
 
 ## The 2027 programme and its definition of done
 
-The work ahead is recorded in the program's living backlog, `TODO-SOTA.md`, which organises Claricle around four verbs: a typed, lossless **model** for each format; **lenses** that expose structure and verify conformance; **projections** that translate faithfully between formats; and, for vector formats, the ability to **access and manipulate** the format as a first-class tree. SVG is the interchange hub, EMF/WMF the Windows-origin ingestion spoke, PostScript the print projection and PNG the raster projection.
+The work ahead is recorded in the program's living backlog, which organises Claricle around four verbs: a typed, lossless **model** for each format; **lenses** that expose structure and verify conformance; **projections** that translate faithfully between formats; and, for vector formats, the ability to **access and manipulate** the format as a first-class tree. SVG is the interchange hub, EMF/WMF the Windows-origin ingestion spoke, PostScript the print projection and PNG the raster projection.
 
 The 2027 work items, each tied to its issue, are the following:
 
