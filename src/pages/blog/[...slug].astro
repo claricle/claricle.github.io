@@ -17,11 +17,105 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
 });
+
+const siteURL = Astro.site ?? new URL('https://www.claricle.org');
+const canonical = new URL(Astro.url.pathname, siteURL).toString();
+const siteRoot = new URL('/', siteURL).toString();
+const blogRoot = new URL('/blog/', siteURL).toString();
+const aboutURL = new URL('/about/', siteURL).toString();
+const imageURL = new URL('/logo-claricle_icon-light.png', siteURL).toString();
+const datePublished = post.data.pubDate.toISOString();
+
+function articleAuthors(author: string): Record<string, unknown>[] {
+  if (author === 'Claricle team') {
+    return [
+      {
+        '@type': 'Organization',
+        name: 'Claricle',
+        url: aboutURL,
+      },
+    ];
+  }
+  return author
+    .split(/\s+and\s+|,\s*/)
+    .map((name) => name.trim())
+    .filter(Boolean)
+    .map((name) => ({
+      '@type': 'Person',
+      name,
+      url: aboutURL,
+    }));
+}
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${canonical}#article`,
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished,
+    dateModified: datePublished,
+    inLanguage: 'en',
+    author: articleAuthors(post.data.author),
+    publisher: {
+      '@type': 'Organization',
+      name: 'Claricle',
+      url: siteRoot,
+      logo: {
+        '@type': 'ImageObject',
+        url: imageURL,
+        width: 834,
+        height: 834,
+      },
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: imageURL,
+      width: 834,
+      height: 834,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonical,
+    },
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': blogRoot,
+    },
+    url: canonical,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: siteRoot,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: blogRoot,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.data.title,
+        item: canonical,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title={`${post.data.title} — Claricle Blog`}
   description={post.data.description}
+  jsonLd={jsonLd}
 >
   <article class="post">
     <a href="/blog/" class="back">&larr; All posts</a>
