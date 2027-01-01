@@ -8,7 +8,7 @@ tags:
   - claricle
 ---
 
-As 2026 closes and 2027 begins, the Claricle team thanks everyone who used the libraries, read the blog, tried the tools and reported findings during the year, and wishes the community a happy New Year. The year published the Claricle site at claricle.org, described rendering Mermaid and PlantUML diagrams with Sirena, and carried the release lines of the suite's gems — the umbrella `claricle` gem, `pdfrb`, `svg_conform`, `vectory`, `elkrb`, `lens_core`, `emfsvg`, `emf` and `png_conform` — alongside `eikogram-pdf` 0.8.19, the pure-Ruby PDF library whose conformance profiles cover PDF/A, PDF/UA and WTPDF.
+As 2026 closes and 2027 begins, we thank you for using the libraries, reading the blog, trying the tools and reporting findings during the year, and we wish you a happy New Year. Whether you maintain a publication pipeline or are evaluating the suite for the first time, this post summarizes what changed in 2026 and where the work goes in 2027. The year published the Claricle site at claricle.org, described rendering Mermaid and PlantUML diagrams with Sirena, and carried the release lines of the suite's gems — the umbrella `claricle` gem, `pdfrb`, `svg_conform`, `vectory`, `elkrb`, `lens_core`, `emfsvg`, `emf` and `png_conform` — alongside `eikogram-pdf` 0.8.19, the pure-Ruby PDF library whose conformance profiles cover PDF/A, PDF/UA and WTPDF.
 
 ## The year 2026 published the Claricle site and the suite
 
@@ -57,7 +57,7 @@ For the diagram line, the Claricle post describes a supported subset of PlantUML
 
 ## The Claricle team thanks the community and wishes a happy New Year
 
-The Claricle team is grateful to the users who installed the gems, tried the tools on their own files, reported format defects and contributed fixes during 2026. The team wishes the community a happy New Year and a productive 2027. The project enters the year with the same rule that guided its first release: measured evidence and complete sentences about limits come before claims.
+We are grateful to everyone who installed the gems, tried the tools on their own files, reported format defects and contributed fixes during 2026 — your reports and patches shaped this year's releases. We wish you a happy New Year and a productive 2027. The project enters the year with the same rule that guided its first release: measured evidence and complete sentences about limits come before claims.
 
 ## Where to start
 
